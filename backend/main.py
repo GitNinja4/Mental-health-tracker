@@ -1,21 +1,29 @@
+import os
 from pathlib import Path
+
 import joblib
 import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from typing import Literal
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
 
-PROJECT_DIR = Path(__file__).resolve().parent
-model = joblib.load(PROJECT_DIR / 'Mental_Health_Model.pkl')
+model = joblib.load(Path(__file__).resolve().with_name('Mental_Health_Model.pkl'))
 top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
 
 app = FastAPI()
 
+allowed_origins = [
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+]
+frontend_origin = os.getenv("FRONTEND_ORIGIN")
+if frontend_origin:
+    allowed_origins.append(frontend_origin.rstrip("/"))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5500", "http://127.0.0.1:5500"],
+    allow_origins=allowed_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -47,20 +55,9 @@ class PredictionResponse(BaseModel):
 
 
 
-@app.get('/', include_in_schema=False)
-def serve_frontend():
-    return FileResponse(PROJECT_DIR / 'index.html')
-
-
-@app.get('/style.css', include_in_schema=False)
-def serve_stylesheet():
-    return FileResponse(PROJECT_DIR / 'style.css', media_type='text/css')
-
-
-@app.get('/script.js', include_in_schema=False)
-def serve_script():
-    return FileResponse(PROJECT_DIR / 'script.js', media_type='text/javascript')
-
+@app.get('/')
+def greet():
+    return {'Welcome to Sheryians AI School Guys'}
 
 @app.get('/health', include_in_schema=False)
 def health_check():

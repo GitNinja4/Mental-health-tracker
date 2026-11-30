@@ -14,10 +14,11 @@ A student wellness project that estimates a mental health score from self-report
 
 | File | Description |
 | --- | --- |
-| `main.py` | FastAPI application, frontend routes, and `/predict` endpoint |
-| `Mental_Health_Model.pkl` | Serialized scikit-learn model pipeline loaded by the API |
-| `index.html`, `style.css`, `script.js` | Browser-based frontend |
-| `requirements.txt` | Python dependencies |
+| `backend/main.py` | FastAPI application, health check, and `/predict` endpoint |
+| `backend/Mental_Health_Model.pkl` | Serialized scikit-learn model pipeline loaded by the API |
+| `backend/requirements.txt` | Python dependencies |
+| `frontend/` | Static HTML, CSS, and JavaScript frontend |
+| `render.yaml` | Render Blueprint for the API and frontend services |
 | `ML_Project.ipynb` | Model exploration, training, and evaluation notebook |
 | `Student Social Media And Mental Health Impact.csv` | Local-only dataset used by the notebook; not included in the repository |
 | `ML Project.html` | Project workflow/blueprint |
@@ -27,7 +28,7 @@ A student wellness project that estimates a mental health score from self-report
 - Python 3 and `pip`
 - A modern web browser
 
-The model file is loaded relative to `main.py`, so the API can start from any working directory.
+The API loads the model from the backend directory relative to `main.py`, so it works whether started from the repository root or the backend folder.
 
 ## Run locally on Windows
 
@@ -38,54 +39,50 @@ cd "C:\path\to\Mental-Health-Level"
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r backend\requirements.txt
 ```
 
-If you already created the virtual environment before changing `requirements.txt`, stop the running API with `Ctrl+C`, then run `python -m pip install -r requirements.txt` in the activated environment before starting it again.
+If you already created the virtual environment before changing the dependencies, stop the running API with `Ctrl+C`, then run `python -m pip install -r backend\requirements.txt` in the activated environment before starting it again.
 
 Start the API:
 
 ```powershell
-python -m uvicorn main:app --reload --host 127.0.0.1 --port 2200
+python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 2200
 ```
 
-The app is available at `http://127.0.0.1:2200`; the interactive API documentation is at `http://127.0.0.1:2200/docs`.
+The API is available at `http://127.0.0.1:2200`. Interactive API documentation is at `http://127.0.0.1:2200/docs`.
 
 ### Run the frontend
 
-FastAPI serves the frontend at the same origin as the API. You can also serve the static files separately while developing. Open a second PowerShell window in the project directory and run:
+The frontend is in its own directory. Open a second PowerShell window and run:
 
 ```powershell
+cd "C:\path\to\Mental-Health-Level\frontend"
 python -m http.server 5500 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:5500/index.html` in your browser. The frontend automatically uses the local API on `localhost` or `127.0.0.1`.
+Open `http://127.0.0.1:5500/index.html` in your browser. The frontend uses the local API on `localhost` and the configured Render API on other hosts.
 
 ## Deploy to Render
 
-The repository includes a Render Blueprint in `render.yaml` for a single web service that serves both the frontend and API.
+The root-level `render.yaml` defines two services so the static site publishes only frontend assets:
 
-1. Push the project to the `main` branch on GitHub.
-2. In the [Render Dashboard](https://dashboard.render.com), choose **New → Blueprint** and connect this repository.
-3. Confirm the Blueprint settings and deploy the `mental-health-tracker` service.
+- `mental-health-level-api`: a Python web service built from `backend/`.
+- `mental-health-level-frontend`: a static site published from `frontend/`.
 
-The Blueprint uses Python 3.12, installs dependencies with `pip install -r requirements.txt`, and starts the app with Uvicorn on Render's assigned port. After deployment:
+Push the repository to the `main` branch, then in the [Render Dashboard](https://dashboard.render.com) choose **New → Blueprint**, connect this repository, and apply the Blueprint. The frontend calls `https://mental-health-level-api.onrender.com`; the API allows the configured frontend origin and the local development origins.
 
-- Open the service URL for the frontend.
-- Open `/docs` for the API documentation.
-- Render checks `/health` to verify the service is ready.
-
-The saved model is included in the repository. The CSV dataset is not needed to run predictions. Free Render web services can spin down when idle, so the first request after inactivity may take longer.
+After deployment, check the frontend URL, the API's `/health` endpoint, and `/docs`. If Render assigns different `onrender.com` URLs, update `FRONTEND_ORIGIN` in `render.yaml` and the production API URL in `frontend/script.js`, then push the changes.
 
 ## API
 
 ### `GET /`
 
-Serves the frontend application.
+Returns a simple welcome response.
 
 ### `GET /health`
 
-Returns `{"status": "ok"}` for service health checks.
+Returns `{"status": "ok"}` for Render's health check.
 
 ### `POST /predict`
 
@@ -118,9 +115,9 @@ The numeric value above is an example; the actual prediction depends on the subm
 
 ## Model and configuration notes
 
-- The API loads `Mental_Health_Model.pkl` when `main.py` starts. Keep the model file beside `main.py`.
-- The model is a serialized scikit-learn artifact. `requirements.txt` pins scikit-learn to version `1.9.0`, matching the version recorded in the model. Keep this version aligned if the model is retrained.
-- Cross-origin requests are allowed only from the local development frontend. The Render deployment serves the frontend and API from the same origin.
+- The API loads `backend/Mental_Health_Model.pkl` when `backend/main.py` starts. Keep the model beside `main.py`.
+- The model is a serialized scikit-learn artifact. `backend/requirements.txt` pins scikit-learn to version `1.9.0`, matching the version recorded in the model. Keep this version aligned if the model is retrained.
+- The API allows requests from the local development frontend and the Render frontend origin configured by `FRONTEND_ORIGIN`.
 - The country grouping used by the API is defined in `main.py`. Keep it consistent with the categories used when training the saved model.
 
 ## Training notebook

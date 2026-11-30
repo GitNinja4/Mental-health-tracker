@@ -3,7 +3,7 @@
 
   const API_BASE = ["localhost", "127.0.0.1"].includes(window.location.hostname)
     ? "http://127.0.0.1:2200"
-    : window.location.origin;
+    : "https://mental-health-level-api.onrender.com";
 
   const form = document.getElementById("predict-form");
   const submitBtn = document.getElementById("submit-btn");
@@ -314,7 +314,7 @@
     } catch (err) {
       renderError(
         "Can't reach the server",
-        `Couldn't connect to ${API_BASE}. Make sure the backend is running (uvicorn main:app --port 2200 --reload) and reachable from this page.`
+        `Couldn't connect to ${API_BASE}. Make sure the backend is running (python -m uvicorn backend.main:app --host 127.0.0.1 --port 2200 --reload) and reachable from this page.`
       );
     } finally {
       setSubmitting(false);
