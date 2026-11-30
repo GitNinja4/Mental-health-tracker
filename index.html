@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eaf4ee" />
+  <title>Mental Health Signal — Student Wellness Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=9" />
+</head>
+<body data-theme="light">
+
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-lotus" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 25c-6.2 0-10-3.1-10-7.3 4.1-.1 7.4 1.4 10 4.4 2.6-3 5.9-4.5 10-4.4C26 21.9 22.2 25 16 25Z"/>
+      <path d="M16 22c-4.7-4.9-4.9-10.2 0-15 4.9 4.8 4.7 10.1 0 15Z"/>
+      <path d="M12.4 21.4C6.5 18.8 4 14.5 6.1 9.7c4.7 2.1 7 6.2 6.3 11.7Zm7.2 0c5.9-2.6 8.4-6.9 6.3-11.7-4.7 2.1-7 6.2-6.3 11.7Z"/>
+      <path d="M5 27h22"/>
+    </symbol>
+    <symbol id="icon-brain" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15.8 7.1a5 5 0 0 0-8.5 3.5 4.5 4.5 0 0 0-.8 8.5 4.8 4.8 0 0 0 8.8 3.2V8.6m.4-1.5a5 5 0 0 1 8.5 3.5 4.5 4.5 0 0 1 .8 8.5 4.8 4.8 0 0 1-8.8 3.2V8.6"/>
+      <path d="M10.2 12.1c2.2 0 3.4 1.3 3.4 3.1m-4.2 3.2c2.1-.1 3.5.8 4.3 2.5m8.1-8.8c-2.2 0-3.4 1.3-3.4 3.1m4.2 3.2c-2.1-.1-3.5.8-4.3 2.5M16 8v16"/>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19V9h4v10m4 0V5h4v14m4 0V12h4v7M2 21h22"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11S3.2 14 3.2 8.8a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.5 8.5 0 1 0 20.5 15.4Z"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="5" width="17" height="16" rx="2"/>
+      <path d="M7.5 3v4m9-4v4M3.5 9h17m-12 4h3m-3 4h7"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3.5"/>
+      <path d="M5 20a7 7 0 0 1 14 0"/>
+    </symbol>
+    <symbol id="icon-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="13" rx="2"/>
+      <path d="M8 21h8m-4-4v4M6 7h12"/>
+    </symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4C10 4 4 8.2 4 14.2a5.8 5.8 0 0 0 5.8 5.8C15.8 20 20 14 20 4Z"/>
+      <path d="M4 21c3-5.3 7-8.7 12-11"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 7v5h-5M4.8 9A7.5 7.5 0 0 1 18 6l2 2M4 17v-5h5m10.2 3A7.5 7.5 0 0 1 6 18l-2-2"/>
+    </symbol>
+  </svg>
+
+  <svg class="ambient-landscape" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ambient-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#d8eee4" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#fffdf3" stop-opacity=".18"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#ambient-sky)" d="M0 0h1440v960H0z"/>
+    <path fill="#d7eae0" fill-opacity=".72" d="m0 630 120-78 102 58 128-112 142 122 124-70 140 77 103-106 138 97 120-82 123 67v357H0z"/>
+    <path fill="#c6e1d3" fill-opacity=".62" d="m0 738 131-79 120 62 146-89 127 92 155-73 115 73 145-99 150 102 111-53 140 68v218H0z"/>
+    <g class="ambient-vine" fill="#438b68" stroke="#438b68" stroke-linecap="round">
+      <path fill="none" stroke-width="4" d="M26-24c40 60 41 116 84 162 25 27 47 39 61 75"/>
+      <path d="M48 22C20 4 14-13 22-35c27 11 38 29 26 57Zm31 46C52 54 46 36 53 16c24 13 34 31 26 52Zm35 42c-27-13-34-31-27-52 25 12 35 29 27 52Zm32 41c-25-13-31-30-24-50 23 11 32 27 24 50Z"/>
+      <path d="M67 40C82 14 99 7 118 16 105 40 88 49 67 40Zm28 48c17-24 34-30 52-20-15 22-31 29-52 20Zm31 42c18-23 35-27 53-16-16 21-33 26-53 16Z"/>
+    </g>
+    <g class="ambient-vine ambient-vine-right" fill="#438b68" stroke="#438b68" stroke-linecap="round">
+      <path fill="none" stroke-width="4" d="M1454 764c-57-32-82-78-115-119-20-25-42-40-72-49"/>
+      <path d="M1382 673c-2-30 9-45 31-49 5 27-4 44-31 49Zm-43-49c3-28 17-41 39-41 1 27-11 42-39 41Zm-39-37c7-27 23-37 45-33-4 27-19 39-45 33Zm87 107c21-21 39-22 55-7-19 19-37 22-55 7Zm-55-39c23-19 41-17 55 0-21 16-39 16-55 0Z"/>
+    </g>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#top">
+          <span class="brand-mark"><svg><use href="#icon-lotus"/></svg></span>
+          <span>Student Wellness Analytics</span>
+        </a>
+        <div class="primary-nav">
+          <a class="nav-link is-active" href="#test" aria-current="page">
+            <svg><use href="#icon-brain"/></svg><span>Mental Health Test</span>
+          </a>
+          <a class="nav-link" href="#insights">
+            <svg><use href="#icon-chart"/></svg><span>Your Insights</span>
+          </a>
+          <a class="nav-link" href="#wellness-tips">
+            <svg><use href="#icon-heart"/></svg><span>Wellness Tips</span>
+          </a>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="theme-icon theme-icon-sun"><use href="#icon-sun"/></svg>
+          <svg class="theme-icon theme-icon-moon"><use href="#icon-moon"/></svg>
+          <span class="theme-thumb" aria-hidden="true"></span>
+        </button>
+      </nav>
+
+      <div class="hero">
+        <h1 class="title" aria-label="Mental Health Signal"><span>Mental Health</span><em>Signal</em><svg class="title-sprout" viewBox="0 0 40 34" aria-hidden="true"><path d="M7 29c7-11 15-17 27-22M14 20C6 20 3 16 3 10c8 0 12 3 11 10Zm9-8c0-7 4-10 10-10 0 7-3 11-10 10Zm-3 13c6-6 12-6 17-2-5 6-11 7-17 2Z"/></svg></h1>
+        <p class="subtitle">A quick read on how habits, screen time, and stress are trending —<br class="desktop-break"> modeled from your daily rhythm, not a diagnosis.</p>
+        <span class="hero-rule" aria-hidden="true"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout" id="test">
+    <section class="panel form-panel" aria-labelledby="form-heading">
+      <h2 class="sr-only" id="form-heading">Student wellness questionnaire</h2>
+      <div class="form-intro">
+        <svg><use href="#icon-calendar"/></svg>
+        <span>Answer for a typical day. Your results are an estimate, not a diagnosis.</span>
+      </div>
+      <form id="predict-form" novalidate>
+
+        <fieldset class="group">
+          <legend><span class="legend-index">01</span><span class="section-icon"><svg><use href="#icon-user"/></svg></span><span>Profile</span></legend>
+          <div class="grid grid-3">
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" min="10" max="100" step="1" required placeholder="e.g. 21" />
+              <span class="hint">10–100</span>
+              <span class="error-msg" data-for="age"></span>
+            </div>
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="" disabled selected hidden>Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <span class="error-msg" data-for="gender"></span>
+            </div>
+            <div class="field">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="country" list="country-list" required placeholder="e.g. India" autocomplete="country-name" />
+              <datalist id="country-list">
+                <option value="India"></option><option value="USA"></option><option value="Canada"></option>
+                <option value="Australia"></option><option value="UK"></option><option value="Germany"></option>
+                <option value="Mexico"></option><option value="Turkey"></option><option value="France"></option>
+              </datalist>
+              <span class="hint">Not listed? Type it anyway.</span>
+              <span class="error-msg" data-for="country"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="legend-index">02</span><span class="section-icon section-icon-lime"><svg><use href="#icon-device"/></svg></span><span>Academic &amp; Digital Habits</span></legend>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="academic_level">Academic level</label>
+              <select id="academic_level" name="academic_level" required>
+                <option value="" disabled selected hidden>Select</option>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Graduate">Graduate</option>
+              </select>
+              <span class="error-msg" data-for="academic_level"></span>
+            </div>
+            <div class="field">
+              <label for="most_used_platform">Most-used platform</label>
+              <select id="most_used_platform" name="most_used_platform" required>
+                <option value="" disabled selected hidden>Select</option>
+                <option value="Facebook">Facebook</option><option value="Instagram">Instagram</option>
+                <option value="Snapchat">Snapchat</option><option value="Twitter">Twitter</option>
+                <option value="YouTube">YouTube</option><option value="TikTok">TikTok</option>
+                <option value="LinkedIn">LinkedIn</option><option value="LINE">LINE</option>
+                <option value="KakaoTalk">KakaoTalk</option><option value="VKontakte">VKontakte</option>
+                <option value="WhatsApp">WhatsApp</option><option value="WeChat">WeChat</option>
+              </select>
+              <span class="error-msg" data-for="most_used_platform"></span>
+            </div>
+            <div class="field">
+              <label for="purpose_of_use">Primary purpose</label>
+              <select id="purpose_of_use" name="purpose_of_use" required>
+                <option value="" disabled selected hidden>Select</option>
+                <option value="Networking">Networking</option><option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option><option value="News">News</option>
+              </select>
+              <span class="error-msg" data-for="purpose_of_use"></span>
+            </div>
+            <div class="field">
+              <label for="avg_daily_usage_hours">Avg. daily screen time</label>
+              <div class="unit-input">
+                <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
+                <span class="unit">hrs</span>
+              </div>
+              <span class="error-msg" data-for="avg_daily_usage_hours"></span>
+            </div>
+            <div class="field">
+              <label for="daily_unlocks">Daily phone unlocks</label>
+              <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" required placeholder="e.g. 60" />
+              <span class="error-msg" data-for="daily_unlocks"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="legend-index">03</span><span class="section-icon"><svg><use href="#icon-leaf"/></svg></span><span>Lifestyle &amp; Stress</span></legend>
+          <div class="grid grid-3">
+            <div class="field">
+              <label for="study_hours">Study hours / day</label>
+              <div class="unit-input">
+                <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
+                <span class="unit">hrs</span>
+              </div>
+              <span class="error-msg" data-for="study_hours"></span>
+            </div>
+            <div class="field">
+              <label for="physical_activity_hours">Physical activity / day</label>
+              <div class="unit-input">
+                <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" required placeholder="0.0" />
+                <span class="unit">hrs</span>
+              </div>
+              <span class="error-msg" data-for="physical_activity_hours"></span>
+            </div>
+            <div class="field">
+              <label for="sleep_hours_per_night">Sleep / night</label>
+              <div class="unit-input">
+                <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" required placeholder="0.0" />
+                <span class="unit">hrs</span>
+              </div>
+              <span class="error-msg" data-for="sleep_hours_per_night"></span>
+            </div>
+            <div class="field field-span">
+              <label for="stress_level">Perceived stress level</label>
+              <div class="segmented" id="stress_level_group" role="group" aria-label="Choose your perceived stress level">
+                <button type="button" class="seg-btn" data-value="Low" aria-pressed="false">Low</button>
+                <button type="button" class="seg-btn" data-value="Medium" aria-pressed="false">Medium</button>
+                <button type="button" class="seg-btn" data-value="High" aria-pressed="false">High</button>
+                <button type="button" class="seg-btn" data-value="Very High" aria-pressed="false">Very High</button>
+              </div>
+              <input type="hidden" id="stress_level" name="stress_level" required />
+              <span class="error-msg" data-for="stress_level"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-footer">
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <span class="btn-label">Read my signal</span>
+            <svg aria-hidden="true"><use href="#icon-arrow"/></svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel result-panel" id="insights" aria-label="Your mental health signal" aria-live="polite">
+      <svg class="wellness-scene" viewBox="0 0 480 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="scene-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#43a780" stop-opacity="0"/>
+            <stop offset=".48" stop-color="#7dc9a1" stop-opacity=".44"/>
+            <stop offset="1" stop-color="#143f35" stop-opacity=".95"/>
+          </linearGradient>
+          <radialGradient id="scene-sun">
+            <stop stop-color="#fff5bb"/>
+            <stop offset="1" stop-color="#ffdc72"/>
+          </radialGradient>
+        </defs>
+        <circle cx="240" cy="139" r="66" fill="url(#scene-sun)" opacity=".96"/>
+        <path fill="#9bd1a2" d="M0 153c47-29 86-25 128-5 35 17 70 14 112-7 44-22 79-19 119 2 45 24 77 17 121-4v71H0Z"/>
+        <path fill="#4c9b72" d="M0 169c52-23 93-15 133 5 39 20 75 13 111-6 46-25 91-17 126 0 44 21 75 12 110-5v47H0Z"/>
+        <path fill="url(#scene-fade)" d="M0 132h480v78H0z"/>
+        <g fill="#173f35">
+          <circle cx="240" cy="119" r="7"/>
+          <path d="M232 129q8-7 16 0l6 19-7 4-2-11-2 15h-7l-2-15-2 11-7-4Zm-11 18c-12 0-22 5-30 14 12 1 22-1 31-7m39-7c12 0 22 5 30 14-12 1-22-1-31-7M222 160c-8 9-14 17-22 25 14-2 24-8 31-18m27-7c8 9 14 17 22 25-14-2-24-8-31-18"/>
+        </g>
+        <g fill="#194b3d">
+          <path d="M0 210c12-24 18-40 20-61 16 13 23 30 20 61Zm25 0c15-19 25-34 34-57 11 17 13 36 4 57Zm430 0c-12-24-18-40-20-61-16 13-23 30-20 61Zm-25 0c-15-19-25-34-34-57-11 17-13 36-4 57Z"/>
+        </g>
+        <g fill="#78b885">
+          <ellipse cx="22" cy="166" rx="7" ry="15" transform="rotate(-32 22 166)"/>
+          <ellipse cx="52" cy="181" rx="7" ry="15" transform="rotate(28 52 181)"/>
+          <ellipse cx="459" cy="166" rx="7" ry="15" transform="rotate(32 459 166)"/>
+          <ellipse cx="428" cy="181" rx="7" ry="15" transform="rotate(-28 428 181)"/>
+        </g>
+      </svg>
+      <div class="result-inner">
+        <div class="signal-heading">
+          <span class="brain-orb"><svg><use href="#icon-brain"/></svg></span>
+          <h2>Your Mental Health <em>Signal</em></h2>
+          <p>Fill in the form and submit to generate a predicted mental health score from 0–10.</p>
+        </div>
+
+        <div class="state state-idle" id="state-idle">
+          <svg class="gauge gauge-idle" viewBox="0 0 240 160" aria-hidden="true">
+            <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
+            <g class="gauge-ticks"></g>
+          </svg>
+          <p class="idle-label">Your score will appear here</p>
+          <p class="idle-copy">A reflection tool for your daily habits — not a diagnosis.</p>
+        </div>
+
+        <div class="state state-loading" id="state-loading" hidden>
+          <div class="pulse-ring"></div>
+          <p class="loading-label">Reading the signal…</p>
+          <p class="loading-copy">Running your habits through the model.</p>
+        </div>
+
+        <div class="state state-result" id="state-result" hidden>
+          <svg class="gauge gauge-result" viewBox="0 0 240 160" aria-hidden="true">
+            <defs>
+              <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ef6c59"/>
+                <stop offset="45%" stop-color="#f6db61"/>
+                <stop offset="100%" stop-color="#51c993"/>
+              </linearGradient>
+            </defs>
+            <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
+            <path class="gauge-fill" id="gauge-fill" d="M 30 140 A 100 100 0 0 1 210 140" />
+            <g class="gauge-ticks"></g>
+            <circle class="gauge-needle-hub" cx="120" cy="140" r="5" />
+          </svg>
+          <div class="score-readout">
+            <span class="score-number" id="score-number">0.0</span>
+            <span class="score-max">/10</span>
+          </div>
+          <p class="score-band" id="score-band"><svg><use href="#icon-leaf"/></svg><span>—</span></p>
+          <p class="score-context" id="score-context"></p>
+          <button type="button" class="reset-btn" id="reset-btn"><svg><use href="#icon-refresh"/></svg>Run another read</button>
+        </div>
+
+        <div class="state state-error" id="state-error" hidden>
+          <div class="error-icon" aria-hidden="true">!</div>
+          <p class="error-label" id="error-label"></p>
+          <p class="error-copy" id="error-copy"></p>
+          <button type="button" class="reset-btn" id="error-retry-btn">Try again</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="wellness-tips" id="wellness-tips" aria-labelledby="tips-heading">
+    <div class="tips-heading">
+      <span class="section-kicker">A gentle reminder</span>
+      <h2 id="tips-heading">Small habits, steady support</h2>
+    </div>
+    <div class="tips-grid">
+      <article class="tip-card">
+        <span class="tip-icon"><svg><use href="#icon-moon"/></svg></span>
+        <div><h3>Protect your rest</h3><p>A regular wind-down routine can make it easier to get the rest you need.</p></div>
+      </article>
+      <article class="tip-card">
+        <span class="tip-icon"><svg><use href="#icon-device"/></svg></span>
+        <div><h3>Take screen breaks</h3><p>Brief pauses between study or scrolling sessions can help you reset your attention.</p></div>
+      </article>
+      <article class="tip-card">
+        <span class="tip-icon"><svg><use href="#icon-leaf"/></svg></span>
+        <div><h3>Make room to move</h3><p>Choose an activity that feels manageable and fits into your day.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Built for informational purposes only — this is not a clinical assessment. If you're struggling, please talk to someone you trust.</p>
+  </footer>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>
