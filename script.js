@@ -3,7 +3,7 @@
 
   const API_BASE = ["localhost", "127.0.0.1"].includes(window.location.hostname)
     ? "http://127.0.0.1:2200"
-    : "https://mansik-santulan-score.onrender.com";
+    : window.location.origin;
 
   const form = document.getElementById("predict-form");
   const submitBtn = document.getElementById("submit-btn");

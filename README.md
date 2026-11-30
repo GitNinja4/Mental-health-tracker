@@ -14,7 +14,7 @@ A student wellness project that estimates a mental health score from self-report
 
 | File | Description |
 | --- | --- |
-| `main.py` | FastAPI application and `/predict` endpoint |
+| `main.py` | FastAPI application, frontend routes, and `/predict` endpoint |
 | `Mental_Health_Model.pkl` | Serialized scikit-learn model pipeline loaded by the API |
 | `index.html`, `style.css`, `script.js` | Browser-based frontend |
 | `requirements.txt` | Python dependencies |
@@ -27,7 +27,7 @@ A student wellness project that estimates a mental health score from self-report
 - Python 3 and `pip`
 - A modern web browser
 
-The model file is loaded using a path relative to the project directory. Run the backend from that directory.
+The model file is loaded relative to `main.py`, so the API can start from any working directory.
 
 ## Run locally on Windows
 
@@ -49,23 +49,43 @@ Start the API:
 python -m uvicorn main:app --reload --host 127.0.0.1 --port 2200
 ```
 
-The API is available at `http://127.0.0.1:2200`. Interactive API documentation is at `http://127.0.0.1:2200/docs`.
+The app is available at `http://127.0.0.1:2200`; the interactive API documentation is at `http://127.0.0.1:2200/docs`.
 
 ### Run the frontend
 
-The frontend is static and is served separately from the API. Open a second PowerShell window in the project directory and run:
+FastAPI serves the frontend at the same origin as the API. You can also serve the static files separately while developing. Open a second PowerShell window in the project directory and run:
 
 ```powershell
 python -m http.server 5500 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:5500/index.html` in your browser. The frontend automatically uses the local API when opened from `localhost` or `127.0.0.1`; on other hosts, it uses the configured Render API.
+Open `http://127.0.0.1:5500/index.html` in your browser. The frontend automatically uses the local API on `localhost` or `127.0.0.1`.
+
+## Deploy to Render
+
+The repository includes a Render Blueprint in `render.yaml` for a single web service that serves both the frontend and API.
+
+1. Push the project to the `main` branch on GitHub.
+2. In the [Render Dashboard](https://dashboard.render.com), choose **New → Blueprint** and connect this repository.
+3. Confirm the Blueprint settings and deploy the `mental-health-tracker` service.
+
+The Blueprint uses Python 3.12, installs dependencies with `pip install -r requirements.txt`, and starts the app with Uvicorn on Render's assigned port. After deployment:
+
+- Open the service URL for the frontend.
+- Open `/docs` for the API documentation.
+- Render checks `/health` to verify the service is ready.
+
+The saved model is included in the repository. The CSV dataset is not needed to run predictions. Free Render web services can spin down when idle, so the first request after inactivity may take longer.
 
 ## API
 
 ### `GET /`
 
-Returns a simple welcome response.
+Serves the frontend application.
+
+### `GET /health`
+
+Returns `{"status": "ok"}` for service health checks.
 
 ### `POST /predict`
 
@@ -98,9 +118,9 @@ The numeric value above is an example; the actual prediction depends on the subm
 
 ## Model and configuration notes
 
-- The API loads `Mental_Health_Model.pkl` when `main.py` starts. Keep the model file in the project directory.
+- The API loads `Mental_Health_Model.pkl` when `main.py` starts. Keep the model file beside `main.py`.
 - The model is a serialized scikit-learn artifact. `requirements.txt` pins scikit-learn to version `1.9.0`, matching the version recorded in the model. Keep this version aligned if the model is retrained.
-- The API currently allows cross-origin requests from any origin for convenience. Restrict this to the frontend's origin before using the service in production.
+- Cross-origin requests are allowed only from the local development frontend. The Render deployment serves the frontend and API from the same origin.
 - The country grouping used by the API is defined in `main.py`. Keep it consistent with the categories used when training the saved model.
 
 ## Training notebook

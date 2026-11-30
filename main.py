@@ -1,18 +1,21 @@
+from pathlib import Path
 import joblib
 import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from typing import Literal
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
-model = joblib.load('Mental_Health_Model.pkl')
+PROJECT_DIR = Path(__file__).resolve().parent
+model = joblib.load(PROJECT_DIR / 'Mental_Health_Model.pkl')
 top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
 
 app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://localhost:5500", "http://127.0.0.1:5500"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -44,9 +47,24 @@ class PredictionResponse(BaseModel):
 
 
 
-@app.get('/')
-def greet():
-    return {'Welcome to Sheryians AI School Guys'}
+@app.get('/', include_in_schema=False)
+def serve_frontend():
+    return FileResponse(PROJECT_DIR / 'index.html')
+
+
+@app.get('/style.css', include_in_schema=False)
+def serve_stylesheet():
+    return FileResponse(PROJECT_DIR / 'style.css', media_type='text/css')
+
+
+@app.get('/script.js', include_in_schema=False)
+def serve_script():
+    return FileResponse(PROJECT_DIR / 'script.js', media_type='text/javascript')
+
+
+@app.get('/health', include_in_schema=False)
+def health_check():
+    return {'status': 'ok'}
 
 
 @app.post('/predict', response_model=PredictionResponse) #6.77777
